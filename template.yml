@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: AWS Serverless Spring Boot 4 API - com.martinatanasov::dbchecker
+Globals:
+  Api:
+    EndpointConfiguration: REGIONAL
+
+Resources:
+  DbcheckerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.martinatanasov.StreamLambdaHandler::handleRequest
+      Runtime: java25
+      CodeUri: .
+      MemorySize: 512
+      Policies: AWSLambdaBasicExecutionRole
+      Timeout: 30
+      Events:
+        ProxyResource:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: any
+
+Outputs:
+  DbcheckerApi:
+    Description: URL for application
+    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/api/users'
+    Export:
+      Name: DbcheckerApi
