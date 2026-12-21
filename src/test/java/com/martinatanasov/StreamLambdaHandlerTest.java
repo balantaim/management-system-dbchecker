@@ -49,10 +49,10 @@ public class StreamLambdaHandlerTest {
                         full_name VARCHAR,
                         enabled BOOLEAN,
                         version BIGINT,
-                        creation_date TIMESTAMP,
-                        modify_date TIMESTAMP
+                        created_date TIMESTAMP,
+                        modified_date TIMESTAMP
                     )""");
-            stmt.execute("INSERT INTO users (id, user_id, email, full_name, enabled, version, creation_date, modify_date) " +
+            stmt.execute("INSERT INTO users (id, user_id, email, full_name, enabled, version, created_date, modified_date) " +
                     "VALUES (1, 'u1', 'u1@example.com', 'User One', true, 1, now(), now())");
         }
 

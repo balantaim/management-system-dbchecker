@@ -10,7 +10,7 @@ public class UserRepository {
 
     private final JdbcTemplate jdbcTemplate;
     private static final String query = """
-            SELECT id, user_id, email, full_name, enabled, version, creation_date, modify_date
+            SELECT id, user_id, email, full_name, enabled, version, created_date, modified_date
              FROM users ORDER BY id LIMIT ?""";
 
     public UserRepository(JdbcTemplate jdbcTemplate) {
@@ -28,8 +28,8 @@ public class UserRepository {
                         rs.getString("full_name"),
                         rs.getBoolean("enabled"),
                         rs.getLong("version"),
-                        rs.getTimestamp("creation_date").toInstant(),
-                        rs.getTimestamp("modify_date").toInstant()
+                        rs.getTimestamp("created_date").toInstant(),
+                        rs.getTimestamp("modified_date").toInstant()
                 ),
                 limit
         );

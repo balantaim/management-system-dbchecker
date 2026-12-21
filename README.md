@@ -1,7 +1,7 @@
 # dbchecker serverless API
 The dbchecker project, created with [`aws-serverless-java-container`](https://github.com/aws/serverless-java-container).
 
-The starter project defines a simple `/ping` resource that can accept `GET` requests with its tests.
+The starter project defines a simple `/api/users` resource that can accept `GET` requests with its tests.
 
 The project folder also includes a `template.yml` file. You can use this [SAM](https://github.com/awslabs/serverless-application-model) file to deploy the project to AWS Lambda and Amazon API Gateway or test in local with the [SAM CLI](https://github.com/awslabs/aws-sam-cli). 
 
@@ -46,7 +46,7 @@ Mounting com.amazonaws.serverless.archetypes.StreamLambdaHandler::handleRequest 
 Using a new shell, you can send a test ping request to your API:
 
 ```bash
-$ curl -s http://127.0.0.1:3000/ping | python -m json.tool
+$ curl -s http://127.0.0.1:3000/api/users | python -m json.tool
 
 {
     "pong": "Hello, World!"
@@ -74,7 +74,7 @@ DbcheckerApi - URL for application            https://xxxxxxxxxx.execute-api.us-
 Copy the `OutputValue` into a browser or use curl to test your first request:
 
 ```bash
-$ curl -s https://xxxxxxx.execute-api.us-west-2.amazonaws.com/Prod/ping | python -m json.tool
+$ curl -s https://xxxxxxx.execute-api.us-west-2.amazonaws.com/Prod/api/users | python -m json.tool
 
 {
     "pong": "Hello, World!"
